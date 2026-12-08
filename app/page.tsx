@@ -12,7 +12,7 @@ import { Footer } from "@/components/landing/Footer";
 
 export default function LandingPage() {
   return (
-    <div className="relative min-h-screen bg-[hsl(220_15%_5%)] text-white antialiased">
+    <div className="relative min-h-screen bg-ds-background-default text-ds-text-primary antialiased">
       <MarketingHeader />
       <main>
         <HeroSection />

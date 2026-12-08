@@ -33,27 +33,27 @@ const COMPARISONS = [
 
 export function WhyArqFlo() {
   return (
-    <section className="relative py-24 sm:py-32">
+    <section className="relative py-ds-13 sm:py-32">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            "radial-gradient(45% 35% at 80% 50%, rgba(34,211,238,0.05) 0%, transparent 70%)",
+            "radial-gradient(45% 35% at 80% 50%, color-mix(in srgb, var(--color-primary-main) 5%, transparent) 0%, transparent 70%)",
         }}
       />
 
-      <div className="relative mx-auto max-w-5xl px-6">
+      <div className="relative mx-auto max-w-5xl px-ds-4">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
         >
-          <p className="mb-4 text-[11.5px] font-semibold uppercase tracking-[0.2em] text-cyan-400/70">
+          <p className="mb-ds-3 text-ds-overline font-semibold uppercase text-ds-info-main">
             Why ArqFlo
           </p>
-          <h2 className="max-w-3xl text-balance text-[32px] font-semibold leading-[1.1] tracking-tight text-white sm:text-[42px]">
+          <h2 className="max-w-3xl text-balance text-ds-title-lg font-semibold tracking-tight text-ds-text-primary sm:text-ds-display-sm">
             Built for the complexity of real projects, not demos.
           </h2>
         </motion.div>
@@ -63,29 +63,29 @@ export function WhyArqFlo() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="mt-12 overflow-hidden rounded-2xl border border-white/[0.07]"
+          className="mt-ds-7 overflow-hidden rounded-ds-xl border border-ds-divider"
         >
           {/* Header row */}
-          <div className="grid grid-cols-[1fr_1fr_1fr] border-b border-white/[0.07] bg-white/[0.02] px-5 py-3 text-[11.5px] font-semibold uppercase tracking-[0.15em] text-white/35">
+          <div className="grid grid-cols-[1fr_1fr_1fr] border-b border-ds-divider bg-ds-background-paper-elevation-1 px-ds-4 py-ds-2-5 text-ds-overline font-semibold uppercase text-ds-text-tertiary">
             <span>Dimension</span>
             <span>Others</span>
-            <span className="text-cyan-300/70">ArqFlo</span>
+            <span className="text-ds-info-main">ArqFlo</span>
           </div>
 
           {COMPARISONS.map((row, i) => (
             <div
               key={row.dimension}
-              className={`grid grid-cols-[1fr_1fr_1fr] px-5 py-4 text-[13.5px] ${
-                i % 2 === 0 ? "bg-white/[0.01]" : "bg-transparent"
-              } border-b border-white/[0.04] last:border-0`}
+              className={`grid grid-cols-[1fr_1fr_1fr] px-ds-4 py-ds-3 text-ds-body-2 ${
+                i % 2 === 0 ? "bg-ds-background-paper-elevation-1" : "bg-transparent"
+              } border-b border-ds-divider last:border-0`}
             >
-              <span className="font-medium text-white/80">{row.dimension}</span>
-              <span className="flex items-start gap-2 text-white/40">
-                <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-400/50" />
+              <span className="font-medium text-ds-text-primary">{row.dimension}</span>
+              <span className="flex items-start gap-ds-2 text-ds-text-tertiary">
+                <XCircle className="mt-ds-0-5 h-ds-icon-xs w-ds-icon-xs shrink-0 text-ds-error-main" />
                 {row.others}
               </span>
-              <span className="flex items-start gap-2 text-white/70">
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400/80" />
+              <span className="flex items-start gap-ds-2 text-ds-text-secondary">
+                <CheckCircle2 className="mt-ds-0-5 h-ds-icon-xs w-ds-icon-xs shrink-0 text-ds-success-main" />
                 {row.arqflo}
               </span>
             </div>

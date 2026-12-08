@@ -13,7 +13,7 @@ const CITIES = [
       "Historic & special districts",
       "Miami-Dade parcel adapter",
     ],
-    accent: "from-cyan-400/20 to-teal-400/10",
+    accent: "from-ds-primary-selected to-ds-primary-selected",
   },
   {
     name: "Miami Beach",
@@ -24,7 +24,7 @@ const CITIES = [
       "CD/MXE commercial",
       "Historic overlay handling",
     ],
-    accent: "from-teal-400/20 to-emerald-400/10",
+    accent: "from-ds-primary-selected to-ds-success-selected",
   },
   {
     name: "New York",
@@ -35,36 +35,36 @@ const CITIES = [
       "C & M mixed districts",
       "Inclusionary housing awareness",
     ],
-    accent: "from-emerald-400/20 to-cyan-400/10",
+    accent: "from-ds-success-selected to-ds-primary-selected",
   },
 ];
 
 export function CitiesCoverage() {
   return (
-    <section id="coverage" className="relative border-t border-white/[0.05] bg-[hsl(220_15%_4%)] py-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-14 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+    <section id="coverage" className="relative border-t border-ds-divider bg-ds-background-paper-elevation-0 py-ds-13">
+      <div className="mx-auto max-w-6xl px-ds-4">
+        <div className="mb-ds-8 flex flex-col items-start justify-between gap-ds-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <div className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-cyan-300/80">
+            <div className="mb-ds-2 flex items-center gap-ds-2 text-ds-overline font-medium uppercase text-ds-info-main">
               <MapPin className="h-3 w-3" />
               Jurisdictional coverage
             </div>
-            <h2 className="text-balance text-[32px] font-semibold leading-tight tracking-tight text-white sm:text-[42px]">
+            <h2 className="text-balance text-ds-title-lg font-semibold leading-tight tracking-tight text-ds-text-primary sm:text-ds-display-sm">
               Adapters built for real codes.
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-white/55">
+            <p className="mt-ds-2-5 text-ds-body-2 leading-relaxed text-ds-text-tertiary">
               Each city ships with a curated zoning knowledge base, parcel
               adapter, and GIS integration. Everything cites back to the
               governing document.
             </p>
           </div>
-          <div className="rounded-full border border-white/[0.06] bg-white/[0.02] px-4 py-1.5 text-[11.5px] font-medium text-white/65">
-            <span className="tabular-nums text-white/90">3</span> cities live ·{" "}
-            <span className="tabular-nums text-white/90">4</span> in evaluation
+          <div className="rounded-ds-full border border-ds-divider bg-ds-background-paper-elevation-1 px-ds-3 py-ds-1-5 text-ds-caption font-medium text-ds-text-secondary">
+            <span className="tabular-nums text-ds-text-primary">3</span> cities live ·{" "}
+            <span className="tabular-nums text-ds-text-primary">4</span> in evaluation
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-ds-3 md:grid-cols-3">
           {CITIES.map((city, idx) => (
             <motion.div
               key={city.name}
@@ -76,31 +76,31 @@ export function CitiesCoverage() {
                 delay: idx * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group relative overflow-hidden rounded-3xl border border-white/[0.06] bg-white/[0.02] p-6"
+              className="group relative overflow-hidden rounded-ds-xl border border-ds-divider bg-ds-background-paper-elevation-1 p-ds-4"
             >
               <div
                 aria-hidden
-                className={`pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-gradient-to-br opacity-50 blur-3xl transition-opacity group-hover:opacity-80 ${city.accent}`}
+                className={`pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-ds-full bg-gradient-to-br opacity-50 blur-3xl transition-opacity group-hover:opacity-80 ${city.accent}`}
               />
               <div className="relative">
                 <div className="flex items-baseline justify-between">
-                  <h3 className="text-[20px] font-semibold tracking-tight text-white">
+                  <h3 className="text-ds-title-md font-semibold tracking-tight text-ds-text-primary">
                     {city.name}
                   </h3>
-                  <span className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+                  <span className="text-ds-caption font-medium uppercase tracking-wider text-ds-text-tertiary">
                     {city.region}
                   </span>
                 </div>
-                <div className="mt-1 text-[12px] text-cyan-200/80">
+                <div className="mt-ds-1 text-ds-caption text-ds-info-main">
                   {city.code}
                 </div>
-                <ul className="mt-5 space-y-1.5">
+                <ul className="mt-ds-4 space-y-ds-1-5">
                   {city.notes.map((n) => (
                     <li
                       key={n}
-                      className="flex items-start gap-2 text-[12.5px] leading-relaxed text-white/70"
+                      className="flex items-start gap-ds-2 text-ds-caption leading-relaxed text-ds-text-secondary"
                     >
-                      <Check className="mt-0.5 h-3 w-3 shrink-0 text-emerald-300/80" />
+                      <Check className="mt-ds-0-5 h-3 w-3 shrink-0 text-ds-success-main" />
                       {n}
                     </li>
                   ))}

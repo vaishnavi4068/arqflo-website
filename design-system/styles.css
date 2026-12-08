@@ -1,0 +1,114 @@
+/* Figma styles that are not variables (Figma "Design System" 2w2WTfWx81V5chudSBp4Zg): the four elevation effect styles
+   (Elevation page, 2:16196) and the twelve DM Sans text styles (Typography page, 7:156). Each is written on the token
+   variables (design-system/tokens.css), so Dark mode and Compact density carry through. Values as Figma states them
+   ("weight · size/line-height · letter-spacing"); update here when the Figma style changes. */
+
+:root {
+  /* Elevation · DROP_SHADOW, colour var(--color-shadow), spread 0 */
+  --elevation-01: 0 1px 3px 0 var(--color-shadow);   /* Elevated card surfaces */
+  --elevation-02: 0 4px 12px 0 var(--color-shadow);  /* Popovers: medium cards, hovers, drop-downs, charts */
+  --elevation-03: 0 1px 16px 0 var(--color-shadow);  /* Fixed headers */
+  --elevation-04: 0 1px 24px 0 var(--color-shadow);  /* Modals, dialogs, flyouts, drawers, response messages */
+}
+
+/* Text styles · DM Sans. Size and line height come from the Density collection, so Compact shrinks them. */
+.ds-display-lg {   /* Display/lg · Bold · 66/68 · -3px */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-display-lg-font-size);
+  line-height: var(--density-type-display-lg-line-height);
+  font-weight: var(--type-font-weight-bold);
+  letter-spacing: -3px;
+}
+.ds-display-md {   /* Display/md (h1) · Bold · 52/52 · -1.5px */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-display-md-font-size);
+  line-height: var(--density-type-display-md-line-height);
+  font-weight: var(--type-font-weight-bold);
+  letter-spacing: -1.5px;
+}
+.ds-display-sm {   /* Display/sm (h2-h3) · SemiBold · 36/44 · -0.5px */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-display-sm-font-size);
+  line-height: var(--density-type-display-sm-line-height);
+  font-weight: var(--type-font-weight-semibold);
+  letter-spacing: -0.5px;
+}
+.ds-title-lg {     /* Title/lg (h4) · Regular · 28/36 · -0.5px */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-title-lg-font-size);
+  line-height: var(--density-type-title-lg-line-height);
+  font-weight: var(--type-font-weight-regular);
+  letter-spacing: -0.5px;
+}
+.ds-title-md {     /* Title/md (h5) · Regular · 20/28 · 0 */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-title-md-font-size);
+  line-height: var(--density-type-title-md-line-height);
+  font-weight: var(--type-font-weight-regular);
+  letter-spacing: 0;
+}
+.ds-title-sm {     /* Title/sm (h6) · Regular · 18/24 · 0 */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-title-sm-font-size);
+  line-height: var(--density-type-title-sm-line-height);
+  font-weight: var(--type-font-weight-regular);
+  letter-spacing: 0;
+}
+.ds-subtitle-1 {   /* Body/md 700 (subtitle1) · Bold · 16/24 · 0 */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-body-md-font-size);
+  line-height: var(--density-type-body-md-line-height);
+  font-weight: var(--type-font-weight-bold);
+  letter-spacing: 0;
+}
+.ds-subtitle-2 {   /* Body/sm 700 (subtitle2) · Bold · 14/20 · 0 */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-body-sm-font-size);
+  line-height: var(--density-type-body-sm-line-height);
+  font-weight: var(--type-font-weight-bold);
+  letter-spacing: 0;
+}
+.ds-body-1 {       /* Body/md 400 (body1) · Regular · 16/24 · 0 */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-body-md-font-size);
+  line-height: var(--density-type-body-md-line-height);
+  font-weight: var(--type-font-weight-regular);
+  letter-spacing: 0;
+}
+.ds-body-2 {       /* Body/sm 400 (body2) · Regular · 14/20 · 0 */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-body-sm-font-size);
+  line-height: var(--density-type-body-sm-line-height);
+  font-weight: var(--type-font-weight-regular);
+  letter-spacing: 0;
+}
+.ds-overline {     /* Label/sm (overline) · SemiBold · 12/16 · 1px */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-label-sm-font-size);
+  line-height: var(--density-type-label-sm-line-height);
+  font-weight: var(--type-font-weight-semibold);
+  letter-spacing: 1px;
+}
+.ds-caption {      /* Label/md (caption) · Regular · 12/16 · 0.15px */
+  font-family: var(--type-font-family), sans-serif;
+  font-size: var(--density-type-label-md-font-size);
+  line-height: var(--density-type-label-md-line-height);
+  font-weight: var(--type-font-weight-regular);
+  letter-spacing: 0.15px;
+}
+
+/* Data styles (DM Mono for figures and ids; seen on the Projects list and Project card, 57:1627 / 29:272) */
+.ds-data-sm {      /* Data/sm mono · Regular · 12/16 · 0 */
+  font-family: var(--type-font-family-mono), monospace;
+  font-size: var(--density-type-label-md-font-size);
+  line-height: var(--density-type-label-md-line-height);
+  font-weight: var(--type-font-weight-regular);
+  letter-spacing: 0;
+}
+.ds-data-md {      /* Data/md mono · Regular · 14/20 · 0 */
+  font-family: var(--type-font-family-mono), monospace;
+  font-size: var(--density-type-body-sm-font-size);
+  line-height: var(--density-type-body-sm-line-height);
+  font-weight: var(--type-font-weight-regular);
+  letter-spacing: 0;
+}

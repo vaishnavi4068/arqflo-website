@@ -1,0 +1,6 @@
+/* The ArqFlo design system (Figma "Design System" 2w2WTfWx81V5chudSBp4Zg), imported once by app/layout.tsx.
+   Every name here is new to the app (checked: no clash with an existing variable or class), so importing it changes
+   nothing on screen until a component uses it. */
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./styles.css";

@@ -1,41 +1,38 @@
 import Link from "next/link";
-import { Building2 } from "lucide-react";
+import { ArqLogo } from "@/components/brand/arq-logo";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/[0.05] bg-[hsl(220_15%_3.5%)] py-12">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-          <div className="flex items-center gap-2.5 text-white/80">
-            <Building2 className="h-4 w-4 text-cyan-300/80" />
-            <span className="text-[12.5px] font-semibold uppercase tracking-[0.22em]">
-              ArqFlo
-            </span>
-            <span className="ml-2 text-[11.5px] text-white/35">
+    <footer className="relative border-t border-ds-divider bg-ds-background-default py-ds-7">
+      <div className="mx-auto max-w-6xl px-ds-4">
+        <div className="flex flex-col items-start justify-between gap-ds-5 md:flex-row md:items-center">
+          <div className="flex items-center gap-ds-2-5 text-ds-text-primary">
+            <ArqLogo height={14} />
+            <span className="ml-ds-2 text-ds-caption text-ds-text-tertiary">
               Decision Intelligence for the Built World
             </span>
           </div>
 
-          <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-white/55">
-            <a href="#how-it-works" className="hover:text-white/85">
+          <nav className="flex flex-wrap items-center gap-x-ds-4 gap-y-ds-2 text-ds-caption text-ds-text-tertiary">
+            <a href="#how-it-works" className="hover:text-ds-text-primary">
               How it works
             </a>
-            <a href="#pillars" className="hover:text-white/85">
+            <a href="#pillars" className="hover:text-ds-text-primary">
               Pillars
             </a>
-            <a href="#coverage" className="hover:text-white/85">
+            <a href="#coverage" className="hover:text-ds-text-primary">
               Coverage
             </a>
-            <a href="#roadmap" className="hover:text-white/85">
+            <a href="#roadmap" className="hover:text-ds-text-primary">
               Roadmap
             </a>
-            <Link href={`${APP_URL}/signin`} className="hover:text-white/85">
+            <Link href={`${APP_URL}/signin`} className="hover:text-ds-text-primary">
               Sign in
             </Link>
-            <span className="text-white/15">·</span>
-            <span className="text-white/35">
+            <span className="text-ds-text-disabled">·</span>
+            <span className="text-ds-text-tertiary">
               © {new Date().getFullYear()} ArqFlo
             </span>
           </nav>
