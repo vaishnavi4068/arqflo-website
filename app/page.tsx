@@ -1,6 +1,6 @@
 import Script from "next/script";
 
-const SIGNIN = `${process.env.NEXT_PUBLIC_APP_URL || "https://arqflo.ai"}/signin`;
+const SIGNIN = `${process.env.NEXT_PUBLIC_APP_URL || "https://platform.arqflo.ai"}/signin`;
 
 /* The landing page, from the design prototype. A server component on purpose: public/landing.js drives these
    elements directly (by id and class), so React must not re-render them. */

@@ -8,9 +8,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
 
-  const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
+  const ZEPTO_TOKEN = process.env.ZEPTOMAIL_TOKEN;
 
-  if (!SENDGRID_API_KEY) {
+  if (!ZEPTO_TOKEN) {
     // Log to console so we can see submissions without email configured yet
     console.log("[RequestPreview]", { name, company, role, email, projectType, message, site });
     return NextResponse.json({ ok: true });
@@ -33,27 +33,24 @@ export async function POST(req: NextRequest) {
     </table>
   `;
 
-  const sgRes = await fetch("https://api.sendgrid.com/v3/mail/send", {
+  const res = await fetch("https://api.zeptomail.in/v1.1/email", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${SENDGRID_API_KEY}`,
+      Accept: "application/json",
       "Content-Type": "application/json",
+      Authorization: ZEPTO_TOKEN,
     },
     body: JSON.stringify({
-      personalizations: [
-        {
-          to: [{ email: "eric@arqflo.ai" }, { email: "mark@arqflo.ai" }],
-          subject: `Preview request from ${name} — ${company}`,
-        },
-      ],
-      from: { email: "noreply@arqflo.ai", name: "ArqFlo Website" },
-      reply_to: { email },
-      content: [{ type: "text/html", value: htmlBody }],
+      from: { address: "noreply@arqflo.ai", name: "ArqFlo Website" },
+      to: ["eric@arqflo.ai", "mark@arqflo.ai"].map((address) => ({ email_address: { address } })),
+      reply_to: [{ address: email }],
+      subject: `Preview request from ${name} — ${company}`,
+      htmlbody: htmlBody,
     }),
   });
 
-  if (!sgRes.ok) {
-    console.error("[RequestPreview] SendGrid error", await sgRes.text());
+  if (!res.ok) {
+    console.error("[RequestPreview] ZeptoMail error", await res.text());
     return NextResponse.json({ error: "Failed to send" }, { status: 500 });
   }
 
