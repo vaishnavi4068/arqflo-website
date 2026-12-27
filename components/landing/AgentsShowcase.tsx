@@ -13,8 +13,8 @@ const AGENTS = [
       "Jurisdictional adapter registry (Miami-Dade, NYC, …)",
       "Provenanced field overrides with versioned history",
     ],
-    tone: "from-cyan-400/20 to-sky-400/10",
-    iconTone: "text-cyan-200",
+    tone: "from-ds-primary-selected to-ds-info-selected",
+    iconTone: "text-ds-info-main",
   },
   {
     icon: Box,
@@ -25,8 +25,8 @@ const AGENTS = [
       "Live 3D mass with cite-back to the governing section",
       "Use-permission table by category with appeal notes",
     ],
-    tone: "from-teal-400/20 to-emerald-400/10",
-    iconTone: "text-teal-200",
+    tone: "from-ds-primary-selected to-ds-success-selected",
+    iconTone: "text-ds-success-main",
   },
   {
     icon: ShieldCheck,
@@ -37,8 +37,8 @@ const AGENTS = [
       "Construction-type feasibility with cost sensitivity",
       "Height-area verdict with sprinkler & frontage bonuses",
     ],
-    tone: "from-emerald-400/20 to-lime-400/10",
-    iconTone: "text-emerald-200",
+    tone: "from-ds-success-selected to-ds-success-selected",
+    iconTone: "text-ds-success-main",
   },
   {
     icon: LayoutGrid,
@@ -49,29 +49,29 @@ const AGENTS = [
       "Residential scheme generator with sanity filter",
       "Comparison grid against program targets",
     ],
-    tone: "from-amber-300/20 to-orange-400/10",
-    iconTone: "text-amber-200",
+    tone: "from-ds-warning-selected to-ds-warning-selected",
+    iconTone: "text-ds-warning-main",
   },
 ];
 
 export function AgentsShowcase() {
   return (
-    <section className="relative border-t border-white/[0.05] py-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-14 max-w-2xl">
-          <div className="mb-2 text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-300/80">
+    <section className="relative border-t border-ds-divider py-ds-13">
+      <div className="mx-auto max-w-6xl px-ds-4">
+        <div className="mb-ds-8 max-w-2xl">
+          <div className="mb-ds-2 text-ds-overline font-medium uppercase text-ds-success-main">
             Agents
           </div>
-          <h2 className="text-balance text-[32px] font-semibold leading-tight tracking-tight text-white sm:text-[42px]">
+          <h2 className="text-balance text-ds-title-lg font-semibold leading-tight tracking-tight text-ds-text-primary sm:text-ds-display-sm">
             Specialists, not a generalist chatbot.
           </h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-white/55">
+          <p className="mt-ds-2-5 text-ds-body-2 leading-relaxed text-ds-text-tertiary">
             Each agent owns a discipline, cites its sources, and hands off
             clean context. You stay in the loop at every review gate.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-ds-3 md:grid-cols-2">
           {AGENTS.map((agent, idx) => {
             const Icon = agent.icon;
             return (
@@ -85,32 +85,32 @@ export function AgentsShowcase() {
                   delay: idx * 0.05,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group relative overflow-hidden rounded-3xl border border-white/[0.06] bg-white/[0.02] p-6"
+                className="group relative overflow-hidden rounded-ds-xl border border-ds-divider bg-ds-background-paper-elevation-1 p-ds-4"
               >
                 <div
                   aria-hidden
-                  className={`pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-gradient-to-br opacity-60 blur-3xl transition-opacity group-hover:opacity-90 ${agent.tone}`}
+                  className={`pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-ds-full bg-gradient-to-br opacity-60 blur-3xl transition-opacity group-hover:opacity-90 ${agent.tone}`}
                 />
-                <div className="relative flex items-start gap-4">
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.04]">
+                <div className="relative flex items-start gap-ds-3">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-ds-lg border border-ds-divider bg-ds-background-paper-elevation-1">
                     <Icon className={`h-4 w-4 ${agent.iconTone}`} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-[15px] font-semibold tracking-tight text-white">
+                    <div className="flex items-center gap-ds-2">
+                      <h3 className="text-ds-body-2 font-semibold tracking-tight text-ds-text-primary">
                         {agent.name}
                       </h3>
                     </div>
-                    <div className="mt-0.5 text-[12px] text-white/50">
+                    <div className="mt-ds-0-5 text-ds-caption text-ds-text-tertiary">
                       {agent.tagline}
                     </div>
-                    <ul className="mt-4 space-y-1.5">
+                    <ul className="mt-ds-3 space-y-ds-1-5">
                       {agent.bullets.map((b) => (
                         <li
                           key={b}
-                          className="flex items-start gap-2 text-[12.5px] leading-relaxed text-white/70"
+                          className="flex items-start gap-ds-2 text-ds-caption leading-relaxed text-ds-text-secondary"
                         >
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-white/30" />
+                          <span className="mt-ds-1-5 h-1 w-1 shrink-0 rounded-ds-full bg-ds-action-selected" />
                           {b}
                         </li>
                       ))}

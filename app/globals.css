@@ -2,35 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 220 15% 5%;
-    --foreground: 210 20% 93%;
-    --card: 220 15% 8%;
-    --card-foreground: 210 20% 93%;
-    --popover: 220 15% 8%;
-    --popover-foreground: 210 20% 93%;
-    --primary: 210 20% 93%;
-    --primary-foreground: 220 15% 5%;
-    --secondary: 220 12% 14%;
-    --secondary-foreground: 210 20% 93%;
-    --muted: 220 12% 14%;
-    --muted-foreground: 215 12% 55%;
-    --accent: 220 12% 18%;
-    --accent-foreground: 210 20% 93%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 220 12% 16%;
-    --input: 220 12% 16%;
-    --ring: 215 12% 55%;
-    --chart-1: 210 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 340 75% 55%;
-    --chart-5: 142 71% 45%;
-    --radius: 0.75rem;
-  }
-}
+/* Colours come from the ArqFlo design system (design-system/tokens.css), mapped in tailwind.config.ts. */
 
 @layer base {
   * {
@@ -44,25 +16,25 @@
 
 @layer utilities {
   .glass {
-    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08];
+    @apply bg-ds-background-paper-elevation-0 border border-ds-divider;
   }
   .glass-hover {
-    @apply hover:bg-white/[0.07] hover:border-white/[0.12] transition-all duration-300;
+    @apply hover:bg-ds-background-paper-elevation-1 hover:border-ds-primary-outlined-border transition-all duration-300;
   }
   .glow-sm {
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.03);
+    box-shadow: var(--elevation-01);
   }
   .glow-green {
-    box-shadow: 0 0 12px rgba(34, 197, 94, 0.2);
+    box-shadow: 0 0 12px var(--color-success-selected);
   }
   .glow-red {
-    box-shadow: 0 0 12px rgba(239, 68, 68, 0.2);
+    box-shadow: 0 0 12px var(--color-error-selected);
   }
   .glow-yellow {
-    box-shadow: 0 0 12px rgba(234, 179, 8, 0.2);
+    box-shadow: 0 0 12px var(--color-warning-selected);
   }
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-white/60;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-ds-text-primary to-ds-text-secondary;
   }
   .scrollbar-thin::-webkit-scrollbar {
     width: 4px;
@@ -71,7 +43,7 @@
     background: transparent;
   }
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    @apply bg-white/10 rounded-full;
+    @apply bg-ds-divider rounded-ds-full;
   }
 }
 
@@ -79,18 +51,18 @@
    so it shows above dialogs/sheets. */
 .pac-container {
   z-index: 10000 !important;
-  background: hsl(220 15% 8%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: var(--color-background-paper-elevation-4) !important;
+  border: 1px solid var(--color-divider) !important;
   border-radius: 0.5rem !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+  box-shadow: var(--elevation-02) !important;
   font-family: inherit !important;
   margin-top: 4px !important;
   overflow: hidden;
 }
 .pac-item {
   padding: 8px 12px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.04) !important;
-  color: rgba(255, 255, 255, 0.85) !important;
+  border-top: 1px solid var(--color-divider) !important;
+  color: var(--color-text-primary) !important;
   font-size: 13px !important;
   cursor: pointer;
 }
@@ -99,17 +71,35 @@
 }
 .pac-item:hover,
 .pac-item-selected {
-  background: rgba(255, 255, 255, 0.06) !important;
+  background: var(--color-action-hover) !important;
 }
 .pac-item-query {
-  color: rgb(103, 232, 249) !important;
+  color: var(--color-primary-main) !important;
   font-size: 13px !important;
 }
 .pac-matched {
-  color: rgb(103, 232, 249) !important;
+  color: var(--color-primary-main) !important;
   font-weight: 600;
 }
 .pac-icon {
   filter: invert(1) opacity(0.5);
 }
 
+
+/* ── UX (2026-12-07): anchors land below the fixed header, smooth scrolling, a visible keyboard focus ring, and no
+   motion for people who ask their system for less. All values are design tokens. ───────────────────────────────── */
+html { scroll-behavior: smooth; }
+section[id], main[id] { scroll-margin-top: calc(var(--height-72) + var(--spacing-3)); }
+:focus-visible {
+  outline: 2px solid var(--color-primary-main);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
