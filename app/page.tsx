@@ -31,19 +31,26 @@ export default function LandingPage() {
 <main>
 <div className="story">
 <div className="stage">
-<canvas id="gl" role="img" aria-label="A model city with one empty lot. As you scroll, pages of code gather over the lot, become the shape the rules allow, and fill with homes.">
+<canvas id="gl" role="img" aria-label="A model city with one empty lot. As you scroll, pages of code and loose building parts gather over the lot, become the shape the rules allow, fill with homes, and open up to show structure, pipes and parking.">
 </canvas>
 <div className="line">
 <h1>What can you build here?</h1>
+<p>Feasibility for architects, from an empty lot to a full report.</p>
 </div>
 <div className="line">
 <h2>The answer is scattered.</h2>
+<p>Zoning, structure, MEP and parking, each in its own place.</p>
 </div>
 <div className="line">
 <h2>Arq finds its shape.</h2>
+<p>Arq reads the code and draws what it allows.</p>
 </div>
 <div className="line">
 <h2>Then fills it with homes.</h2>
+</div>
+<div className="line">
+<h2>And makes it all work.</h2>
+<p>Structure, MEP and parking, together from day one.</p>
 </div>
 <div className="line">
 <h2>Push it. The rules push back.</h2>
@@ -76,6 +83,8 @@ export default function LandingPage() {
 </button>
 <button aria-label="Homes">
 </button>
+<button aria-label="Structure, MEP and parking">
+</button>
 <button aria-label="Push the height">
 </button>
 <button aria-label="Sources">
@@ -93,19 +102,24 @@ export default function LandingPage() {
 <section id="coverage">
 <div className="wrap duo">
 <div>
-<h2>Three cities, each read from its own code.</h2>
+<h2>It starts in Miami.</h2>
+<p className="p">Every city writes its own rules. ArqFlo is built to learn them, one city at a time.</p>
   <div className="pick" id="cities" role="tablist" aria-label="Cities" aria-orientation="vertical">
 <button role="tab">
 <b>Miami</b>
-<span>Miami 21</span>
-</button>
-<button role="tab">
-<b>Miami Beach</b>
-<span>Land Development Regulations</span>
+<span>Miami 21. First, in January 2027.</span>
 </button>
 <button role="tab">
 <b>New York</b>
-<span>NYC Zoning Resolution</span>
+<span>NYC Zoning Resolution. Next.</span>
+</button>
+<button role="tab">
+<b>Houston</b>
+<span>A city without zoning. After that.</span>
+</button>
+<button role="tab">
+<b>Your city</b>
+<span>Where should we go from there?</span>
 </button>
 </div>
   <button className="tl" data-ask>Ask about your city</button>
@@ -120,7 +134,7 @@ export default function LandingPage() {
 <div className="wrap duo flip">
 <div>
 <h2>A report that shows its working.</h2>
-<p className="p">Every number is one of three things, and carries its source.</p>
+<p className="p">Floor plans, unit count, parking, structure and MEP, all in one place. Every number says where it came from.</p>
   <div className="pick" id="kinds" role="tablist" aria-label="Kinds of number" aria-orientation="vertical">
 <button role="tab">
 <b>Rule</b>
@@ -158,6 +172,49 @@ export default function LandingPage() {
 <div className="key">
 </div>
 <button className="tl" id="undo">Back to Arq’s draft</button>
+</div>
+</section>
+<section className="mid" id="video">
+<div className="wrap">
+<h2>See ArqFlo at work.</h2>
+  {/* arqflo-demo.mp4 and arqflo-demo.jpg sit beside this page; the video only loads when played */}
+  <div className="film" id="film" data-src="arqflo-demo.mp4">
+<img src="arqflo-demo.jpg" alt="" loading="lazy" />
+<button aria-label="Play the ArqFlo demo, 2 minutes">
+<i>
+<svg width="44" height="44" viewBox="0 0 52 52">
+<path fill="currentColor" fillRule="evenodd" d="M26 1.625L47.125 50.375L26 39L4.875 50.375L26 1.625ZM28.8438 15.34L41.2588 43.9888L28.8438 37.3019V15.34Z"/>
+</svg>
+</i>
+<span>Play demo, 2 min</span>
+</button>
+</div>
+</div>
+</section>
+<section id="next">
+<div className="wrap duo">
+<div>
+<h2>It grows with your design.</h2>
+<p className="p">The feasibility study comes first. The next stages add detail to the same building.</p>
+  <div className="pick" id="stages" role="tablist" aria-label="Design stages" aria-orientation="vertical">
+<button role="tab">
+<b>Feasibility study</b>
+<span>First, in January 2027.</span>
+</button>
+<button role="tab">
+<b>Schematic design</b>
+<span>Next.</span>
+</button>
+<button role="tab">
+<b>Design development</b>
+<span>After that.</span>
+</button>
+</div>
+</div>
+  <div className="see">
+<canvas id="c-next" role="img" aria-label="One building gaining detail at each design stage">
+</canvas>
+</div>
 </div>
 </section>
 <section className="fin">

@@ -3,7 +3,7 @@ import './landing.css';
 import type { Metadata } from 'next';
 
 const TITLE = 'ArqFlo · What can you build here?';
-const DESCRIPTION = 'ArqFlo reads the code for your lot and shows what you can build on it.';
+const DESCRIPTION = 'Feasibility for architects, from an empty lot to a full report. Zoning, structure, MEP and parking, together from day one.';
 
 export const metadata: Metadata = {
   title: TITLE,
