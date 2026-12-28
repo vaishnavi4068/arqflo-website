@@ -2,9 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
-  const { name, company, role, email, projectType, message, site } = body;
+  const { name, company, role, email, projectType, message, site, city } = body;
+  // the page has three forms: demo request, updates sign-up and city suggestion
+  const type = body.type === "news" || body.type === "city" ? body.type : "demo";
+  const missing =
+    type === "news" ? !email : type === "city" ? !city || !email : !name || !company || !email;
 
-  if (!name || !company || !email) {
+  if (missing) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
 
@@ -12,7 +16,7 @@ export async function POST(req: NextRequest) {
 
   if (!ZEPTO_TOKEN) {
     // Log to console so we can see submissions without email configured yet
-    console.log("[RequestPreview]", { name, company, role, email, projectType, message, site });
+    console.log("[RequestPreview]", { type, name, company, role, email, projectType, message, site, city });
     return NextResponse.json({ ok: true });
   }
 
@@ -20,9 +24,16 @@ export async function POST(req: NextRequest) {
   const esc = (v: unknown) =>
     String(v || "—").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
+  const subject = {
+    demo: `Demo request from ${name} — ${company}`,
+    news: `Updates sign-up: ${email}`,
+    city: `City suggestion: ${city}`,
+  }[type as "demo" | "news" | "city"];
+
   const htmlBody = `
-    <h2>New Preview Request</h2>
+    <h2>${esc(subject)}</h2>
     <table cellpadding="6" style="font-family:sans-serif;font-size:14px">
+      <tr><td><strong>City</strong></td><td>${esc(city)}</td></tr>
       <tr><td><strong>Site address</strong></td><td>${esc(site)}</td></tr>
       <tr><td><strong>Name</strong></td><td>${esc(name)}</td></tr>
       <tr><td><strong>Company</strong></td><td>${esc(company)}</td></tr>
@@ -44,7 +55,7 @@ export async function POST(req: NextRequest) {
       from: { address: "noreply@arqflo.ai", name: "ArqFlo Website" },
       to: ["eric@arqflo.ai", "mark@arqflo.ai"].map((address) => ({ email_address: { address } })),
       reply_to: [{ address: email }],
-      subject: `Preview request from ${name} — ${company}`,
+      subject,
       htmlbody: htmlBody,
     }),
   });

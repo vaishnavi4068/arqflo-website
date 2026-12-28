@@ -12,19 +12,19 @@ export default function LandingPage() {
 <Logo />
 </a>
 <nav aria-label="Main">
-<a href="#coverage">Coverage</a>
-<a href="#report">Report</a>
+<a href="#video">How it works</a>
+<a href="#coverage">Cities</a>
 </nav>
 <a className="btn m si" href={SIGNIN}>Sign in</a>
-<button className="btn p m" data-ask>Request a preview</button>
+<button className="btn p m" data-ask="demo">Request a demo</button>
 <button className="burger" aria-label="Menu" aria-expanded="false">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
 <path d="M4 8h16M4 16h16"/>
 </svg>
 </button>
 <div className="menu">
-<a href="#coverage">Coverage</a>
-<a href="#report">Report</a>
+<a href="#video">How it works</a>
+<a href="#coverage">Cities</a>
 <a href={SIGNIN}>Sign in</a>
 </div>
 </header>
@@ -33,63 +33,94 @@ export default function LandingPage() {
 <div className="stage">
 <canvas id="gl" role="img" aria-label="A model city with one empty lot. As you scroll, pages of code and loose building parts gather over the lot, become the shape the rules allow, fill with homes, and open up to show structure, pipes and parking.">
 </canvas>
-<div className="line">
+<div className="line" data-a="0">
+<p className="eye">AI for architects and engineers</p>
 <h1>What can you build here?</h1>
-<p>Feasibility for architects, from an empty lot to a full report.</p>
+<p>Architecture, structure and MEP, together from the first sketch.</p>
+<div className="acts">
+<button className="btn p" data-ask="demo">Request a demo</button>
+<a className="btn o" href="#video">See how it works</a>
 </div>
-<div className="line">
-<h2>The answer is scattered.</h2>
-<p>Zoning, structure, MEP and parking, each in its own place.</p>
 </div>
-<div className="line">
-<h2>Arq finds its shape.</h2>
-<p>Arq reads the code and draws what it allows.</p>
+<div className="line" data-a="1">
+<h2>The answer is complicated.</h2>
+<p>Sometimes the answer to a question about the top floor is three levels down in the garage.</p>
 </div>
-<div className="line">
-<h2>Then fills it with homes.</h2>
+<div className="line long" data-a="2" data-b="4">
+<h2>A site. A brief. A&nbsp;building taking shape.</h2>
+<div id="grow" data-at="0">
+<p>Arq drafts. You decide.</p>
+<p>Apartments, parking, structure and MEP, while there’s still room to move things around.</p>
 </div>
-<div className="line">
-<h2>And makes it all work.</h2>
-<p>Structure, MEP and parking, together from day one.</p>
 </div>
-<div className="line">
-<h2>Push it. The rules push back.</h2>
-</div>
-<div className="line">
-<h2>Every part knows its source.</h2>
-</div>
-<div className="line">
-<h2>Which lot is yours?</h2>
-<button className="btn p" data-ask>Request a preview</button>
-</div>
-<button className="grip" role="slider" aria-label="Building height" aria-orientation="vertical" aria-valuemin={3} aria-valuemax={27} aria-valuenow={27}>
-<svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-<path d="M3 8l5-5 5 5M3 16l5 5 5-5"/>
-</svg>
-<b>
-</b>
-<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" aria-hidden="true">
-<path d="M2.5 8L9 2.5 15.5 8v7.5h-13z"/>
+<div className="line" data-a="5">
+<p className="lead">Then, in almost every design review, someone asks:</p>
+<h2>“Can we fit a few more?”</h2>
+<div className="step" role="group" aria-label="Apartments">
+<button id="less" aria-label="Fewer apartments">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+<path d="M4 10h12"/>
 </svg>
 </button>
+<div aria-live="polite">
+<b id="num">
+</b>apartments</div>
+<button id="more" aria-label="More apartments">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+<path d="M4 10h12M10 4v12"/>
+</svg>
+</button>
+</div>
+<p id="tip">That’s another level of parking. So much for “just a few.”</p>
+</div>
+<div className="line long" data-a="6">
+<h2>Okay, fine. What if we change the mix?</h2>
+<p>Same number of front doors. Does it still fit?</p>
+<div className="tilt">
+<b id="floors" aria-hidden="true">
+</b>
+<i>
+</i>
+<button role="slider" aria-label="Apartment mix" aria-valuemin={-100} aria-valuemax={100}>
+</button>
+</div>
+<div className="ends">
+<span style={{ "--c": "#6a8b74" } as React.CSSProperties}>More studios</span>
+<span style={{ "--c": "#bc9fb2" } as React.CSSProperties}>More two-bedrooms</span>
+</div>
+<p id="fit">
+</p>
+</div>
+<div className="line long" data-a="7">
+<h2>The scheme you chose, in one study.</h2>
+<p>Every part knows its source: what the site allows, what your team decided and what still needs a closer look.</p>
+<div className="acts">
+<button className="btn p" id="sample">Explore a sample study</button>
+</div>
+</div>
+<div className="line long" data-a="8">
+<h2>Miami is our first city. Where should we go next?</h2>
+</div>
 <div className="pins">
 </div>
 <nav className="rail" aria-label="Story">
 <button aria-label="Empty lot">
 </button>
-<button aria-label="Scattered code">
+<button aria-label="Scattered answers">
 </button>
-<button aria-label="Allowed shape">
+<button aria-label="Zoning envelope">
 </button>
-<button aria-label="Homes">
+<button aria-label="Apartments">
 </button>
-<button aria-label="Structure, MEP and parking">
+<button aria-label="Structure, systems and parking">
 </button>
-<button aria-label="Push the height">
+<button aria-label="A few more apartments">
 </button>
-<button aria-label="Sources">
+<button aria-label="Change the mix">
 </button>
-<button aria-label="City">
+<button aria-label="One study">
+</button>
+<button aria-label="Miami and beyond">
 </button>
 </nav>
 <div className="dusk">
@@ -102,27 +133,22 @@ export default function LandingPage() {
 <section id="coverage">
 <div className="wrap duo">
 <div>
-<h2>It starts in Miami.</h2>
-<p className="p">Every city writes its own rules. ArqFlo is built to learn them, one city at a time.</p>
+<h2>What shapes the answer in your city?</h2>
+<p className="p">The climate, the codes and the way people live all have a say.</p>
   <div className="pick" id="cities" role="tablist" aria-label="Cities" aria-orientation="vertical">
 <button role="tab">
 <b>Miami</b>
-<span>Miami 21. First, in January 2027.</span>
 </button>
 <button role="tab">
-<b>New York</b>
-<span>NYC Zoning Resolution. Next.</span>
-</button>
-<button role="tab">
-<b>Houston</b>
-<span>A city without zoning. After that.</span>
+<b>Dubai</b>
 </button>
 <button role="tab">
 <b>Your city</b>
-<span>Where should we go from there?</span>
 </button>
 </div>
-  <button className="tl" data-ask>Ask about your city</button>
+  <div className="acts">
+<button className="btn o" data-ask="city">Suggest a city</button>
+</div>
 </div>
   <div className="see">
 <canvas id="c-city" role="img" aria-label="Model of the selected city with one lot being built">
@@ -130,57 +156,12 @@ export default function LandingPage() {
 </div>
 </div>
 </section>
-<section id="report">
-<div className="wrap duo flip">
-<div>
-<h2>A report that shows its working.</h2>
-<p className="p">Floor plans, unit count, parking, structure and MEP, all in one place. Every number says where it came from.</p>
-  <div className="pick" id="kinds" role="tablist" aria-label="Kinds of number" aria-orientation="vertical">
-<button role="tab">
-<b>Rule</b>
-<span>Set by the code, like the height limit.</span>
-</button>
-<button role="tab">
-<b>Decision</b>
-<span>Set by you, like the mix of homes.</span>
-</button>
-<button role="tab">
-<b>Assumption</b>
-<span>Still to confirm, like a parking reduction.</span>
-</button>
-</div>
-</div>
-  <div className="see">
-<canvas id="c-rep" role="img" aria-label="A building standing up out of the pages of its report">
-</canvas>
-<span className="flag">Rule</span>
-<span className="flag">Decision</span>
-<span className="flag w">Assumption</span>
-</div>
-</div>
-</section>
-<section className="mid" id="control">
-<div className="wrap">
-<h2>Arq drafts. You decide.</h2>
-<p className="p">Drag the bar and the homes follow. Arq’s draft stays marked, in case you want it back.</p>
-  <div className="see">
-<canvas id="c-mix" role="img" aria-label="A building whose homes change colour with the mix">
-</canvas>
-</div>
-  <div className="bar">
-</div>
-<div className="key">
-</div>
-<button className="tl" id="undo">Back to Arq’s draft</button>
-</div>
-</section>
 <section className="mid" id="video">
 <div className="wrap">
-<h2>See ArqFlo at work.</h2>
-  {/* arqflo-demo.mp4 and arqflo-demo.jpg sit beside this page; the video only loads when played */}
+<h2>See how it works</h2>
   <div className="film" id="film" data-src="arqflo-demo.mp4">
 <img src="arqflo-demo.jpg" alt="" loading="lazy" />
-<button aria-label="Play the ArqFlo demo, 2 minutes">
+<button aria-label="Play the ARQFLO demo, 2 minutes">
 <i>
 <svg width="44" height="44" viewBox="0 0 52 52">
 <path fill="currentColor" fillRule="evenodd" d="M26 1.625L47.125 50.375L26 39L4.875 50.375L26 1.625ZM28.8438 15.34L41.2588 43.9888L28.8438 37.3019V15.34Z"/>
@@ -192,22 +173,23 @@ export default function LandingPage() {
 </div>
 </section>
 <section id="next">
-<div className="wrap duo">
+<div className="wrap duo flip">
 <div>
-<h2>It grows with your design.</h2>
-<p className="p">The feasibility study comes first. The next stages add detail to the same building.</p>
+<h2>From the first sketch through construction drawings.</h2>
+<p className="p">Feasibility is where we start.</p>
   <div className="pick" id="stages" role="tablist" aria-label="Design stages" aria-orientation="vertical">
 <button role="tab">
-<b>Feasibility study</b>
-<span>First, in January 2027.</span>
+<b>First release</b>
+<em>Coordinated feasibility studies</em>
+<span>Multifamily projects in the City of Miami</span>
 </button>
 <button role="tab">
-<b>Schematic design</b>
-<span>Next.</span>
+<b>Up next</b>
+<em>Concept design and drawings for local approvals</em>
 </button>
 <button role="tab">
-<b>Design development</b>
-<span>After that.</span>
+<b>Our goal</b>
+<em>Schematic design, design development and construction drawings</em>
 </button>
 </div>
 </div>
@@ -219,17 +201,14 @@ export default function LandingPage() {
 </section>
 <section className="fin">
 <div className="wrap">
+<h2>Bring your questions. We’ll bring the project.</h2>
 <div>
-<h2>Show us your lot.</h2>
-<p className="p">Send an address and we’ll show you ArqFlo on a site you know.</p>
+<p className="p">We have a scheme in mind. You’re welcome to disagree with it.</p>
+<div className="acts">
+<button className="btn p" data-ask="demo">Request a demo</button>
+<button className="btn o" data-ask="news">Sign up for updates</button>
 </div>
-<form className="addr" id="addr">
-<label htmlFor="ad">Site address</label>
-<div>
-<input id="ad" autoComplete="off" placeholder="Street, city, state" />
-<button className="btn p">Request a preview</button>
 </div>
-</form>
 </div>
 </section>
 <footer>
@@ -240,7 +219,7 @@ export default function LandingPage() {
 <a href="#" data-todo>Privacy</a>
 <a href="#" data-todo>Terms</a>
 <a href={SIGNIN}>Sign in</a>
-<span>© {new Date().getFullYear()} ArqFlo</span>
+<span>© {new Date().getFullYear()} ARQFLO</span>
 </div>
 </footer>
 </div>
@@ -253,10 +232,12 @@ export default function LandingPage() {
 </svg>
 </button>
 <div id="ask">
-<h2 id="dt">Request a preview</h2>
+<h2 id="dt">Request a demo</h2>
 <form id="rf">
 <label>Site address <span>(optional)</span>
 <input name="site" autoComplete="off" />
+</label>
+<label>City<input name="city" required autoComplete="off" />
 </label>
 <label>Full name<input name="name" required autoComplete="name" />
 </label>
@@ -265,13 +246,43 @@ export default function LandingPage() {
 <label>Work email<input name="email" type="email" required autoComplete="email" />
 </label>
 <p className="err" id="err" role="alert" hidden>Something went wrong. Please email <a href="mailto:eric@arqflo.ai">eric@arqflo.ai</a> directly.</p>
-<button className="btn p">Request a preview</button>
+<button className="btn p">Request a demo</button>
 </form>
 </div>
 <div id="ok" hidden>
 <h2>Request received</h2>
 <p>We’ll be in touch within 1–2 business days.</p>
 <button className="btn p" data-close>Close</button>
+</div>
+</dialog>
+<dialog id="study" data-theme="dark" aria-labelledby="stt">
+<button className="x" data-close aria-label="Close">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+<path d="M6 6l12 12M18 6L6 18"/>
+</svg>
+</button>
+<div className="duo">
+<div>
+<h2 id="stt">The scheme you chose, in one study.</h2>
+<div className="pick" id="kinds" role="tablist" aria-label="In the study" aria-orientation="vertical">
+<button role="tab">
+<b>What the site allows</b>
+</button>
+<button role="tab">
+<b>What your team decided</b>
+</button>
+<button role="tab">
+<b>What still needs a closer look</b>
+</button>
+</div>
+</div>
+<div className="see">
+<canvas id="c-rep" role="img" aria-label="A building standing up out of the pages of its study">
+</canvas>
+<span className="flag">Site allows</span>
+<span className="flag">Team decided</span>
+<span className="flag w">Closer look</span>
+</div>
 </div>
 </dialog>
       <Script src="/landing.js" strategy="afterInteractive" />

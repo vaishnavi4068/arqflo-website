@@ -26,9 +26,9 @@ The platform app (platform.arqflo.ai) is a different deployment with its own run
 
 ## Before deploying
 
-1. Decide the branch. On 2026-12-26 the new design was on `new-landing-design` (from `master`). Check whether it has
-   been merged since, and use the branch that holds the latest site. `main` has diverged from `master` and holds an
-   older design.
+1. Decide the branch. Deploy from `main`: since 2026-12-27 it holds the latest site (merge commit `7fb1159`).
+   The earlier deploy, `v12` on 2026-12-26, was built from `new-landing-design`. GitHub's default branch is `master`,
+   which had neither the new design nor these updates on 2026-12-27, so do not deploy it unless it has been merged.
 2. On the laptop, the app is in the inner folder `/Applications/arqflo-website/arqflo-website`. Run
    `npm run typecheck`, and `npm run build` with the dev server (port 3001) stopped. Commit and push: Cloud Shell
    builds what is on GitHub, not what is on the laptop.
@@ -51,7 +51,7 @@ The platform app (platform.arqflo.ai) is a different deployment with its own run
 ## Build
 
 ```bash
-BRANCH=new-landing-design     # see step 1
+BRANCH=main     # see step 1
 rm -rf ~/arqflo-website-deploy    # a throwaway clone made only for deploying
 git clone -b $BRANCH https://github.com/vaishnavi4068/arqflo-website.git ~/arqflo-website-deploy
 cd ~/arqflo-website-deploy && git log --oneline -1
@@ -99,6 +99,8 @@ kubectl rollout undo -n default deployment/arqflo-website-arqflo-chart
 
 ## History
 
+- Branch used per release: `v12` from `new-landing-design` (commit `68c5fdb`). The next release is to be built from
+  `main`.
 - 2026-12-26: live image was `v11`. It called SendGrid with only a ZeptoMail token set. Commit `68c5fdb` fixes this
   and was deployed as `v12` the same day. The new page and sign-in link were confirmed live; email delivery had not
   been tested yet.

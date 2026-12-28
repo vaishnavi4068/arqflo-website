@@ -2,13 +2,13 @@ import '../design-system/fonts.css';
 import './landing.css';
 import type { Metadata } from 'next';
 
-const TITLE = 'ArqFlo · What can you build here?';
-const DESCRIPTION = 'Feasibility for architects, from an empty lot to a full report. Zoning, structure, MEP and parking, together from day one.';
+const TITLE = 'ARQFLO · What can you build here?';
+const DESCRIPTION = 'AI for architects and engineers. Architecture, structure and MEP, together from the first sketch.';
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION, type: 'website', siteName: 'ArqFlo' },
+  openGraph: { title: TITLE, description: DESCRIPTION, type: 'website', siteName: 'ARQFLO' },
   twitter: { card: 'summary', title: TITLE, description: DESCRIPTION },
 };
 
