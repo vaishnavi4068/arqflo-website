@@ -19,7 +19,7 @@ Do not deploy, push or send a test email without being asked.
 | Container | `arqflo-chart` |
 | Image | `us-central1-docker.pkg.dev/arqflo-dev/arqflo-repo/arqflo-website:vN` |
 | Repo | https://github.com/vaishnavi4068/arqflo-website |
-| Email | ZeptoMail, `ZEPTOMAIL_TOKEN` set on the deployment |
+| Email | Google SMTP (`smtp.gmail.com`); `SMTP_USERNAME` and `SMTP_PASSWORD` (a Google App Password) come from the `website-smtp` secret |
 
 It is not on Cloud Run or Vercel. `gcloud run deploy` would create a new, unused service.
 The platform app (platform.arqflo.ai) is a different deployment with its own runbook.
@@ -38,7 +38,7 @@ The platform app (platform.arqflo.ai) is a different deployment with its own run
    gcloud container clusters get-credentials arqflo-cluster --location us-central1-a --project arqflo-dev
    D=deployment/arqflo-website-arqflo-chart
    kubectl get -n default $D -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
-   kubectl exec -n default $D -- sh -c 'env | cut -d= -f1 | grep -E "ZEPTO|SENDGRID"'
+   kubectl exec -n default $D -- sh -c 'env | cut -d= -f1 | grep -E "SMTP"'
    ```
 
    `app/api/request-preview/route.ts` must read a variable that appears here. Print names only, never values.
@@ -91,7 +91,10 @@ kubectl rollout undo -n default deployment/arqflo-website-arqflo-chart
 
 - The deployment appears to be Helm-managed. A later `helm upgrade` with an old tag would undo the release, so update
   the image tag in the chart's values too (the chart's location was not found).
-- With no `ZEPTOMAIL_TOKEN`, the endpoint logs the request and still tells the visitor it was received.
+- Without `SMTP_USERNAME` and `SMTP_PASSWORD` the live forms show an error. Add them before deploying the SMTP code:
+  `kubectl create secret generic website-smtp -n default ...`, then
+  `kubectl set env -n default deployment/arqflo-website-arqflo-chart --from=secret/website-smtp`.
+  A later `helm upgrade` could drop these variables. Never print the password.
 - `NEXT_PUBLIC_APP_URL` is read at build time and the Dockerfile does not pass it in, so the built site uses the
   default in `app/page.tsx`.
 - `public/landing.js` drives the page's elements directly. Keep `app/page.tsx` a server component.

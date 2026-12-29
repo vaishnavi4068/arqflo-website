@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+
+const RECIPIENTS = ["eric@arqflo.ai", "manoj@arqflo.ai", "mark@arqflo.ai"];
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
@@ -12,12 +15,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
 
-  const ZEPTO_TOKEN = process.env.ZEPTOMAIL_TOKEN;
+  // Google SMTP, with the same variable names as arqflo-backend. The password is a Google App Password.
+  const { SMTP_HOST, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, SMTP_FROM_EMAIL } = process.env;
 
-  if (!ZEPTO_TOKEN) {
-    // Log to console so we can see submissions without email configured yet
-    console.log("[RequestPreview]", { type, name, company, role, email, projectType, message, site, city });
-    return NextResponse.json({ ok: true });
+  if (!SMTP_USERNAME || !SMTP_PASSWORD) {
+    console.log("[RequestPreview] SMTP not configured", { type, name, company, role, email, projectType, message, site, city });
+    // on the live site, never tell a visitor their request arrived when nothing was sent
+    return process.env.NODE_ENV === "production"
+      ? NextResponse.json({ error: "Email not configured" }, { status: 500 })
+      : NextResponse.json({ ok: true });
   }
 
   // form values go into an HTML email, so escape them
@@ -44,24 +50,29 @@ export async function POST(req: NextRequest) {
     </table>
   `;
 
-  const res = await fetch("https://api.zeptomail.in/v1.1/email", {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-      Authorization: ZEPTO_TOKEN,
-    },
-    body: JSON.stringify({
-      from: { address: "noreply@arqflo.ai", name: "ArqFlo Website" },
-      to: ["eric@arqflo.ai", "mark@arqflo.ai"].map((address) => ({ email_address: { address } })),
-      reply_to: [{ address: email }],
-      subject,
-      htmlbody: htmlBody,
-    }),
+  const port = Number(SMTP_PORT) || 587;
+  const transport = nodemailer.createTransport({
+    host: SMTP_HOST || "smtp.gmail.com",
+    port,
+    secure: port === 465,
+    requireTLS: port !== 465,
+    auth: { user: SMTP_USERNAME, pass: SMTP_PASSWORD },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
   });
 
-  if (!res.ok) {
-    console.error("[RequestPreview] ZeptoMail error", await res.text());
+  try {
+    await transport.sendMail({
+      from: { name: "ArqFlo Website", address: SMTP_FROM_EMAIL || SMTP_USERNAME },
+      to: RECIPIENTS,
+      replyTo: { name: "", address: String(email) },
+      subject,
+      html: htmlBody,
+    });
+  } catch (err) {
+    // the submission is logged so it is not lost
+    console.error("[RequestPreview] SMTP error", err, { type, name, company, email, site, city });
     return NextResponse.json({ error: "Failed to send" }, { status: 500 });
   }
 
