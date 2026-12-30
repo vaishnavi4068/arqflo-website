@@ -3,7 +3,7 @@ import './landing.css';
 import type { Metadata } from 'next';
 
 const TITLE = 'ARQFLO · What can you build here?';
-const DESCRIPTION = 'AI for architects and engineers. Architecture, structure and MEP, together from the first sketch.';
+const DESCRIPTION = 'AI for architects and engineers. Architecture, structure and MEP together, from the first sketch to the last construction drawing.';
 
 export const metadata: Metadata = {
   title: TITLE,

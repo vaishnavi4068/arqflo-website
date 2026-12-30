@@ -46,7 +46,7 @@ function emailHtml(heading: string, title: string, rows: [string, unknown][], em
         </td></tr>
         <tr><td bgcolor="#0d1216" style="background:#0d1216;padding:24px 32px">
           <div style="font-size:18px;line-height:24px;font-weight:700;color:#f3f1ec">What can you build here?</div>
-          <div style="margin-top:6px;font-size:13px;line-height:20px;color:#a9a49a">Architecture, structure and MEP, together from the first sketch.</div>
+          <div style="margin-top:6px;font-size:13px;line-height:20px;color:#a9a49a">Architecture, structure and MEP together, from the first sketch to the last construction drawing.</div>
           <div style="margin-top:14px;font-size:12px"><a href="https://arqflo.ai" style="color:#8fae99;text-decoration:none">arqflo.ai</a></div>
         </td></tr>
       </table>
@@ -57,7 +57,11 @@ function emailHtml(heading: string, title: string, rows: [string, unknown][], em
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
-  const { name, company, role, email, projectType, message, site, city } = body;
+  const { name, company, role, email, projectType, message, site, city, heard, want, other } = body;
+  // the demo form's checkboxes, with the visitor's own words after "Something else"
+  const why = (Array.isArray(body.why) ? body.why : [])
+    .map((v: unknown) => (v === "Something else" && other ? `${v}: ${other}` : String(v)))
+    .join("\n");
   // the page has three forms: demo request, updates sign-up and city suggestion
   const type = body.type === "news" || body.type === "city" ? body.type : "demo";
   const missing =
@@ -71,7 +75,7 @@ export async function POST(req: NextRequest) {
   const { SMTP_HOST, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, SMTP_FROM_EMAIL } = process.env;
 
   if (!SMTP_USERNAME || !SMTP_PASSWORD) {
-    console.log("[RequestPreview] SMTP not configured", { type, name, company, role, email, projectType, message, site, city });
+    console.log("[RequestPreview] SMTP not configured", { type, name, company, role, email, projectType, message, site, city, heard, why, want });
     // on the live site, never tell a visitor their request arrived when nothing was sent
     return process.env.NODE_ENV === "production"
       ? NextResponse.json({ error: "Email not configured" }, { status: 500 })
@@ -99,6 +103,9 @@ export async function POST(req: NextRequest) {
       ["Site address", site],
       ["Project type", projectType],
       ["Message", message],
+      ["What brings them here", why],
+      ["Looking for", want],
+      ["Heard about us", heard],
     ] as [string, unknown][]
   ).filter(([, value]) => value);
 
@@ -129,7 +136,7 @@ export async function POST(req: NextRequest) {
     });
   } catch (err) {
     // the submission is logged so it is not lost
-    console.error("[RequestPreview] SMTP error", err, { type, name, company, email, site, city });
+    console.error("[RequestPreview] SMTP error", err, { type, name, company, email, site, city, heard, why, want });
     return NextResponse.json({ error: "Failed to send" }, { status: 500 });
   }
 
